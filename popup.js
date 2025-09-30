@@ -4,14 +4,24 @@ function updateList(items) {
     listContainer.innerHTML = "";
     items.forEach(item => {
         const div = document.createElement("div");
+        div.classList.add("d-flex", "justify-content-center", "align-items-center");
 
-        const title = document.createElement("span");
-        title.textContent = item.filename;
-        title.className = "filename";
+        const title = document.createElement("h5")
+        title.classList.add("mb-0");
 
-        const btn = document.createElement("button");
-        btn.textContent = "Download";
-        btn.onclick = () => {
+        const badge = document.createElement("span")
+        badge.classList.add("badge", "bg-success", "me-2");
+        badge.textContent = 'PDF';
+
+        const titleText = document.createTextNode(item.filename);
+
+        title.appendChild(badge);
+        title.appendChild(titleText);
+
+        const button = document.createElement("button");
+        button.classList.add("btn", "bg-success");
+        button.textContent = 'Download';
+        button.onclick = () => {
             chrome.downloads.download({
                 url: item.url,
                 filename: item.filename,
@@ -20,16 +30,10 @@ function updateList(items) {
             });
         };
 
-        const pdfLink = document.createElement("a");
-        pdfLink.href = item.url;
-        pdfLink.textContent = "View PDF";
-        pdfLink.target = "_blank";
-        pdfLink.style.marginLeft = "10px";
-
         div.appendChild(title);
-        div.appendChild(btn);
-        div.appendChild(pdfLink);
+        div.appendChild(button);
 
+        console.log(div.innerHTML);
         listContainer.appendChild(div);
     });
 }
