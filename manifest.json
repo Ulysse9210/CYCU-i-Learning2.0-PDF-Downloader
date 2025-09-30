@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "CYCU i-learning2.0 PDF Downloader",
+  "version": "1.0",
+  "description": "Listen to network requests and catch/download PDF URLs (e.g. pluginfile.php/...pdf).",
+  "permissions": [
+    "downloads",
+    "webRequest",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://ilearning.cycu.edu.tw/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CYCU PDF Catcher"
+  },
+  "icons": {
+    "16": "icons/icon.png",
+    "48": "icons/icon.png",
+    "128": "icons/icon.png"
+  }
+}
